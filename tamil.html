@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>தமிழ் இன்பம் - வினாடி வினா</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primaryColor: #2596be;
+            --secondaryColor: #5bc1da;
+            --tertiaryColor: #666666;
+            --quaternaryColor: #ebeaea;
+            --darkColor: #000000;
+            --lightColor: #ffffff;
+            --shadowPrimary: 0 4px 12px rgba(20, 71, 108, 0.1);
+            --fontTamil: 'Noto Sans Tamil', sans-serif;
+            --fontBody: var(--fontTamil);
+            --fontHeading: var(--fontTamil);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 50%; /* 1rem = 8px */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--fontBody);
+            background-color: #eff2f7;
+            color: var(--darkColor);
+            font-size: 1.6rem;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-family: var(--fontHeading);
+        }
+
+        header {
+            background-color: var(--primaryColor);
+            color: var(--lightColor);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.6rem;
+            color: var(--quaternaryColor);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-card {
+            background-color: var(--lightColor);
+            border-radius: 12px;
+            padding: 2rem 3.5rem;
+            margin-bottom: 3.5rem;
+            box-shadow: var(--shadowPrimary);
+            border-top: 5px solid var(--secondaryColor);
+        }
+
+        .section-title {
+            color: #d32f2f; /* Matching the red color instruction text */
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            font-style: italic;
+            font-weight: 600;
+            border-bottom: 2px dashed var(--quaternaryColor);
+            padding-bottom: 1.5rem;
+        }
+
+        .question-block {
+            margin-bottom: 3rem;
+        }
+
+        .question-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            color: #2c3e50;
+            font-size: 1.7rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .options-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .option {
+            padding: 0.6rem 1.8rem;
+            background-color: #fafafa;
+            border: 2px solid var(--quaternaryColor);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-weight: 500;
+            color: var(--tertiaryColor);
+            user-select: none;
+        }
+
+        .option:hover {
+            border-color: var(--secondaryColor);
+            background-color: #f4fbfe;
+            color: var(--primaryColor);
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            background-color: var(--primaryColor);
+            color: var(--lightColor);
+            border-color: var(--primaryColor);
+            box-shadow: 0 4px 8px rgba(37, 150, 190, 0.25);
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .section-card { padding: 2.5rem 2rem; }
+            .question-text { font-size: 1.6rem; }
+            .option { padding: 1rem 1.2rem; }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            header {
+                position: static !important;
+                padding: 1.5rem 0 !important;
+                box-shadow: none !important;
+                border-bottom: 1px solid #eee;
+            }
+
+            .container {
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .section-card {
+                box-shadow: none !important;
+                border: 1px solid #eee !important;
+                border-top: 4px solid var(--secondaryColor) !important;
+                margin-bottom: 2rem !important;
+                padding: 2rem !important;
+                page-break-inside: avoid;
+            }
+
+            .option {
+                background-color: white !important;
+                border: 1px solid #ddd !important;
+            }
+
+            .option:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>தமிழ்</h1>
+        <p>பயிற்சி வினாக்கள்</p>
+    </header>
+
+    <main class="container" id="quiz-container">
+        <!-- Content will be injected by JS -->
+    </main>
+
+    <script>
+        // Data structure containing all the text extracted from the file
+        const quizData =[
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. உதடுகளைக் குவிப்பதால் பிறக்கும் எழுத்துகள் _____ .", options:["அ) இ, ஈ", "ஆ) உ, ஊ", "இ) எ, ஏ", "ஈ) அ, ஆ"] },
+                    { q: "2. ஆய்த எழுத்து பிறக்கும் இடம் _____ .", options:["அ) மார்பு", "ஆ) கழுத்து", "இ) தலை", "ஈ) மூக்கு"] },
+                    { q: "3. வல்லின எழுத்துகள் பிறக்கும் இடம் _____ .", options:["அ) மார்பு", "ஆ) தலை", "இ) மூக்கு", "ஈ) கழுத்து"] },
+                    { q: "4. நாவின் நுனி அண்ணத்தின் நுனியைப் பொருந்துவதால் பிறக்கும் எழுத்துகள் _____ .", options:["அ) க், ங்", "ஆ) ச், ஞ்", "இ) ட், ண்", "ஈ) ப், ம்"] },
+                    { q: "5. கீழ் உதடும் மேல்வாய்ப்பல்லும் இணைவதால் பிறக்கும் எழுத்து _____ .", options:["அ) ம்", "ஆ) ப்", "இ) ய்", "ஈ) வ்"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. சிரம் என்பது -----------------------", options: ["தலை", "தளை"] },
+                    { q: "2. இலைக்கு வேறு பெயர் -----------------------", options:["தளை", "தழை"] },
+                    { q: "3. வண்டி இழுப்பது -----------------------", options:["காலை", "காளை"] },
+                    { q: "4. கடலுக்கு வேறு பெயர் -----------------------", options: ["பரவை", "பறவை"] },
+                    { q: "5. பறவை வானில் -----------------------", options: ["பறந்தது", "பரந்தது"] },
+                    { q: "6. கதவை மெல்லத் -----------------------", options: ["திறந்தான்", "திரந்தான்"] },
+                    { q: "7. பூ ----------------------- வீசும்.", options: ["மனம்", "மணம்"] },
+                    { q: "8. புலியின் ----------------------- சிவந்து காணப்படும்.", options:["கன்", "கண்"] },
+                    { q: "9. குழந்தைகள் ----------------------- விளையாடினர்.", options:["பந்து", "பன்து"] },
+                    { q: "10. வீட்டு வாசலில் ----------------------- இட்டனர்.", options: ["கோலம்", "கோளம்"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. மாடு வயலில் புல்லை மேய்ந்தது. - இத்தொடரிலுள்ள வினைமுற்று _____ .", options:["அ) மாடு", "ஆ) வயல்", "இ) புல்", "ஈ) மேய்ந்தது"] },
+                    { q: "2. பின்வருவனவற்றுள் இறந்தகால வினைமுற்று _____ .", options:["அ) படித்தான்", "ஆ) நடக்கிறான்", "இ) உண்பான்", "ஈ) ஓடாது"] },
+                    { q: "3. பின்வருவனவற்றுள் ஏவல் வினைமுற்றுச் சொல் _____ .", options:["அ) செல்க", "ஆ) ஓடு", "இ) வாழ்க", "ஈ) வாழிய"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. முற்றுப் பெறாமல் எஞ்சி நிற்கும் சொல் _____ எனப்படும்.", options:["அ) முற்று", "ஆ) எச்சம்", "இ) முற்றெச்சம்", "ஈ) வினையெச்சம்"] },
+                    { q: "2. கீழ்க்காணும் சொற்களில் பெயரெச்சம் _____ .", options: ["அ) படித்து", "ஆ) எழுதி", "இ) வந்து", "ஈ) பார்த்த"] },
+                    { q: "3. குறிப்பு வினையெச்சம் _____ வெளிப்படையாகக் காட்டாது.", options:["அ) காலத்தை", "ஆ) வினையை", "இ) பண்பினை", "ஈ) பெயரை"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. எழுவாய், ஒரு வினையைச் செய்தால் அது _______ .", options:["அ) செய்வினை", "ஆ) செயப்பாட்டு வினை", "இ) தன்வினை", "ஈ) பிறவினை"] },
+                    { q: "2. 'கரையில் சேர்ப்பான்' என்பது ______ .", options:["அ) செய்வினை", "ஆ) செயப்பாட்டு வினை", "இ) தன்வினை", "ஈ) பிறவினை"] },
+                    { q: "3. 'பாடல் இலக்கியாவால் பாடப்பட்டது.' என்பது _______ .", options:["அ) செய்வினை", "ஆ) செயப்பாட்டு வினை", "இ) தன்வினை", "ஈ) பிறவினை"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. மொழிப் பயன்பாட்டை முழுமையாக்கும் சொல் _______ .", options:["அ) பெயர்ச்சொல்", "ஆ) வினைச்சொல்", "இ) இடைச்சொல்", "ஈ) உரிச்சொல்"] },
+                    { q: "2. 'உறுபசி' என்னும் சொல்லில் 'உறு' என்பதன் பொருள் _____ .", options:["அ) குறைவு", "ஆ) காவல்", "இ) மிகுதி", "ஈ) கூர்மை"] },
+                    { q: "3. 'கடிநகர்' என்பதன் பொருள் _______ .", options:["அ) மணமிக்க நகர்", "ஆ) காவல்மிக்க நகர்", "இ) செல்வம் மிக்க நகர்", "ஈ) கல்வி மிக்க நகர்"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. பெயர்ச்சொல்லின் பொருளை வேறுபடுத்துவது _________ ஆகும்.", options:["அ) எழுவாய்", "ஆ) செயப்படுபொருள்", "இ) பயனிலை", "ஈ) வேற்றுமை"] },
+                    { q: "2. எட்டாம் வேற்றுமை _________ வேற்றுமை என்று அழைக்கப்படுகிறது.", options:["அ) எழுவாய்", "ஆ) செயப்படுபொருள்", "இ) விளி", "ஈ) பயனிலை"] },
+                    { q: "3. உடனிகழ்ச்சிப் பொருளில் _________ வேற்றுமை வரும்.", options:["அ) மூன்றாம்", "ஆ) நான்காம்", "இ) ஐந்தாம்", "ஈ) ஆறாம்"] },
+                    { q: "4. 'அறத்தான் வருவதே இன்பம்' - இத்தொடரில் _________ வேற்றுமை பயின்று வந்துள்ளது.", options: ["அ) இரண்டாம்", "ஆ) மூன்றாம்", "இ) ஆறாம்", "ஈ) ஏழாம்"] },
+                    { q: "5. 'மலர் பானையை வனைந்தாள்' - இத்தொடர் _________ பொருளைக் குறிக்கிறது.", options:["அ) ஆக்கல்", "ஆ) அழித்தல்", "இ) கொடை", "ஈ) அடைதல்"] }
+                ]
+            },
+            {
+                title: "சரியான விடையைத் தேர்ந்தெடுத்து எழுதுக.",
+                questions:[
+                    { q: "1. விகாரப் புணர்ச்சி _____ வகைப்படும்.", options:["அ) ஐந்து", "ஆ) நான்கு", "இ) மூன்று", "ஈ) இரண்டு"] },
+                    { q: "2. 'பாலாடை' - இச்சொல்லுக்குரிய புணர்ச்சி _____ .", options:["அ) இயல்பு", "ஆ) தோன்றல்", "இ) திரிதல்", "ஈ) கெடுதல்"] }
+                ]
+            }
+        ];
+
+        // Function to render the questions
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+
+            quizData.forEach((section) => {
+                // Create section wrapper
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section-card';
+
+                // Add Instruction Title
+                const title = document.createElement('div');
+                title.className = 'section-title';
+                title.textContent = section.title;
+                sectionDiv.appendChild(title);
+
+                // Add Questions inside section
+                section.questions.forEach((qObj) => {
+                    const qBlock = document.createElement('div');
+                    qBlock.className = 'question-block';
+
+                    const qText = document.createElement('div');
+                    qText.className = 'question-text';
+                    qText.textContent = qObj.q;
+                    qBlock.appendChild(qText);
+
+                    // Choose layout style based on number of options (2 options = Flex, 4 options = Grid)
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.className = qObj.options.length <= 2 ? 'options-flex' : 'options-grid';
+
+                    qObj.options.forEach((opt) => {
+                        const optBtn = document.createElement('div');
+                        optBtn.className = 'option';
+                        optBtn.textContent = opt;
+                        
+                        // Adding Click interactive behavior
+                        optBtn.onclick = () => {
+                            Array.from(optionsContainer.children).forEach(child => child.classList.remove('selected'));
+                            optBtn.classList.add('selected');
+                        };
+                        
+                        optionsContainer.appendChild(optBtn);
+                    });
+
+                    qBlock.appendChild(optionsContainer);
+                    sectionDiv.appendChild(qBlock);
+                });
+
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
